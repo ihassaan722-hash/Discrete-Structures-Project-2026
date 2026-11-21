@@ -48,4 +48,81 @@ Preprocessing: self-loops and duplicate edges were removed so that the graph is 
 
 
 ## Contributions
-- Sarah Shafqat (25i-0055): T1 and T2. Wrote `data.py` (loading and cleaning the data, top-20 ranking, group parameters, department subgraphs), added the dataset files)
+- Sarah Shafqat (25i-0055): T1 and T2. Wrote `data.py` (loading and cleaning the data, top-20 ranking, group parameters, department subgraphs, added the dataset files)
+## T3 Hand Work Example of traid classification
+
+Consider a directed graph containing three vertices:
+**V = {a, b, c}**
+Suppose the directed edges are:
+**E = {(a, b), (a, c)}**
+This means vertex `a` sends an email to both `b` and `c`. There are no other directed edges between these vertices.
+
+### Step 1 Calculate the 6 bit code
+According to the required encoding, the six possible directed edges are assigned bits 0–5.
+
+| Bit | Directed edge | Present? | Bit value |
+|     |               |          |           |
+| 0   |   a → b       |   Yes    | 1         |
+| 1   | a → c         | Yes      | 1         |
+| 2   | b → a         | No       | 0         |
+| 3   | b → c         | No       | 0         |
+| 4   | c → a         | No       | 0         |
+| 5   | c → b         | No       | 0         |
+
+The decimal code is:
+**Code = 2⁰ + 2¹ = 1 + 2 = 3**
+
+### Step 2 calculate the canonical code
+The canonical code is the minimum decimal code obtained from all six possible orderings of the three vertices.
+
+| Vertex ordering | Decimal code |
+|           |     |
+| (a, b, c) | 3   |
+| (a, c, b) | 3   |
+| (b, a, c) | 12  |
+| (b, c, a) | 48  |
+| (c, a, b) | 12  |
+| (c, b, a) | 48  |
+
+Therefore,
+**Canonical code = min(3, 3, 12, 48, 12, 48) = 3**
+
+### Step 3 identify the triad class
+
+The assignment provides the following canonical codes for the 13 connected triad classes:
+
+| Class | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Code | 3 | 6 | 7 | 10 | 11 | 15 | 21 | 23 | 25 | 27 | 30 | 31 | 63 |
+
+Since canonical code **3** corresponds to **Class 1**, the result is:
+
+**triad_class(a, b, c) = 1**
+
+### Conclusion
+
+The given triad belongs to "Class 1". It is connected because vertex `a` is adjacent to both `b` and `c` in the underlying undirected graph.
+
+The classification is independent of vertex ordering because the minimum code is selected across all six permutations.
+## T4 Counting Connected Triads
+
+We counted all 13 connected triad classes in the induced subgraphs of Department A (7) and Department B (22).
+
+The algorithm generates candidate triples by selecting pairs of neighbors of each vertex. It uses a set of sorted vertex triples to prevent duplicate counting.
+Each connected triple is classified using the canonical-code method implemented in T3.
+### Triad Count Results
+
+| Triad Class | Department A (7) | Department B (22) |
+| 1 | 620 | 4 |
+| 2 | 105 | 4 |
+| 3 | 1525 | 62 |
+| 4 | 46 | 3 |
+| 5 | 96 | 2 |
+| 6 | 452 | 27 |
+| 7 | 249 | 15 |
+| 8 | 689 | 50 |
+| 9 | 0 | 0 |
+| 10 | 108 | 0 |
+| 11 | 110 | 1 |
+| 12 | 890 | 38 |
+| 13 | 809 | 102 |
