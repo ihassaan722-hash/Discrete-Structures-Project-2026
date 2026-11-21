@@ -1,4 +1,3 @@
-
 from data import R, DEPT_A, DEPT_B
 from data import nodes_A, edges_A
 from data import nodes_B, edges_B
