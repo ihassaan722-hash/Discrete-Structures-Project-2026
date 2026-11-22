@@ -1,5 +1,13 @@
 import random
 
+def degrees(edges):
+    out_deg = {}
+    in_deg = {}
+    for u, v in edges:
+        out_deg[u] = out_deg.get(u, 0) + 1
+        in_deg[v] = in_deg.get(v, 0) + 1
+    return out_deg, in_deg
+
 def randomize(edges, attempts, seed):
     random.seed(seed)
     new_edges = list(edges)
@@ -23,6 +31,7 @@ def randomize(edges, attempts, seed):
         new_edges[i] = (a, d)
         new_edges[j] = (c, b)
 
+    assert degrees(edges) == degrees(new_edges)
     return new_edges
 
 print(randomize([(1, 2), (3, 4), (5, 6), (7, 8)], 10, 7))
