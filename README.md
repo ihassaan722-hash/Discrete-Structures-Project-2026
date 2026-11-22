@@ -45,11 +45,13 @@ Preprocessing: self-loops and duplicate edges were removed so that the graph is 
 2. Clone the repository: `git clone https://github.com/ihassaan722-hash/Discrete-Structures-Project-2026.git`
 3. Open the repository folder. The two `.txt` dataset files must be in the same folder as `data.py`.
 4. Run `python data.py` (or `py data.py` on Windows). It prints the group parameters and the size of both department subgraphs.
+5. pip install matplotlib, then python main.py.
 
 
 ## Contributions
 - Sarah Shafqat (25i-0055): T1 and T2. Wrote `data.py` (loading and cleaning the data, top-20 ranking, group parameters, department subgraphs, added the dataset files)
 ## T3 Hand Work Example of traid classification
+- Maryam Mir (25i-2607): T5 and T6. Wrote `randomize.py` (degree-preserving double-edge swaps with a degree check, mean, standard deviation and Z-scores for both departments)
 
 Consider a directed graph containing three vertices:
 **V = {a, b, c}**
@@ -126,6 +128,30 @@ Each connected triple is classified using the canonical-code method implemented 
 | 11 | 110 | 1 |
 | 12 | 890 | 38 |
 | 13 | 809 | 102 |
+
+## T5 Randomized Networks
+
+`randomize(edges, attempts, seed)` in `randomize.py` copies the edge list and repeats double-edge swap attempts. Two edges (a, b) and (c, d) are picked at random and replaced with (a, d) and (c, b). An attempt is rejected if a = d, c = b, or either new edge already exists. Rejected attempts still count. Each random network starts from the original department graph and uses seed R + k for network k. An assert checks that every node's in-degree and out-degree is unchanged.
+
+## T6 Z-scores
+
+For each class, Z = (real count - mean) / standard deviation over the 38 random networks (population standard deviation, Z = 0 if it is 0). Motif if Z > 2, anti-motif if Z < -2.
+
+| Class | Z Dept A (7) | Z Dept B (22) |
+|---|---|---|
+| 1 | -5.78 | -1.42 |
+| 2 | -8.27 | -1.27 |
+| 3 | 1.83 | -1.22 |
+| 4 | -5.44 | -0.43 |
+| 5 | -7.19 | -1.51 |
+| 6 | -4.07 | 1.41 |
+| 7 | -3.41 | -0.91 |
+| 8 | 10.36 | 2.18 |
+| 9 | -5.74 | -0.48 |
+| 10 | -9.09 | -2.01 |
+| 11 | -0.84 | -0.69 |
+| 12 | -3.47 | -1.78 |
+| 13 | 7.77 | 1.52 |
 
 
 ## T7 Z-score Comparison Chart
