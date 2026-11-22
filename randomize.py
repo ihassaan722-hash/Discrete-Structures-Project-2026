@@ -1,4 +1,5 @@
 import random
+from triads import count_triads
 
 def degrees(edges):
     out_deg = {}
@@ -44,3 +45,22 @@ def std(values):
         total += (v - m) ** 2
     return (total / len(values)) ** 0.5
 
+def zscores(edges, num_graphs, attempts, seed):
+    real = count_triads(edges)
+
+    all_counts = []
+    for k in range(num_graphs):
+        random_edges = randomize(edges, attempts, seed + k)
+        all_counts.append(count_triads(random_edges))
+
+    z = []
+    for c in range(13):
+        values = []
+        for counts in all_counts:
+            values.append(counts[c])
+        sd = std(values)
+        if sd == 0:
+            z.append(0)
+        else:
+            z.append((real[c] - mean(values)) / sd)
+    return real, z
