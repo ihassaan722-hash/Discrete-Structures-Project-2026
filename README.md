@@ -126,3 +126,12 @@ Each connected triple is classified using the canonical-code method implemented 
 | 11 | 110 | 1 |
 | 12 | 890 | 38 |
 | 13 | 809 | 102 |
+
+
+## T7 Z-score Comparison Chart
+
+Install Matplotlib with `pip install matplotlib` and run `python main.py`. The program creates `motif_comparison.png`, comparing the 13 classes for Departments 7 and 22. The chart includes dashed lines at +2 and -2, and its title contains R = 2901.
+
+## T8 Communication Comparison
+
+Department 7 has Class 8 and Class 13 as motifs because their Z-scores are greater than 2. Class 8 shows one person exchanging emails in both directions with two other people, while Class 13 shows all three people emailing each other in both directions. Department 22 has only Class 8 as a motif. This suggests that Department 7 has unusually frequent two-way communication patterns, including fully connected groups of three, while Department 22 mostly shows a pattern centered on one person. Several classes are anti-motifs in Department 7, while Class 10 is an anti-motif in Department 22. We use Z-scores instead of raw counts because we are comparing each department with random graphs that preserve every person's in-degree and out-degree.
