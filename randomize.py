@@ -43,5 +43,4 @@ def std(values):
     for v in values:
         total += (v - m) ** 2
     return (total / len(values)) ** 0.5
-print(mean([2, 4, 4, 4, 5, 5, 7, 9]))
-print(std([2, 4, 4, 4, 5, 5, 7, 9]))
+
