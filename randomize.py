@@ -34,4 +34,14 @@ def randomize(edges, attempts, seed):
     assert degrees(edges) == degrees(new_edges)
     return new_edges
 
-print(randomize([(1, 2), (3, 4), (5, 6), (7, 8)], 10, 7))
+def mean(values):
+    return sum(values) / len(values)
+
+def std(values):
+    m = mean(values)
+    total = 0
+    for v in values:
+        total += (v - m) ** 2
+    return (total / len(values)) ** 0.5
+print(mean([2, 4, 4, 4, 5, 5, 7, 9]))
+print(std([2, 4, 4, 4, 5, 5, 7, 9]))
