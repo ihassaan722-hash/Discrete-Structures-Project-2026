@@ -3,6 +3,7 @@ from data import nodes_A, edges_A
 from data import nodes_B, edges_B
 from triads import triadsCount
 from randomize import zscores
+from visualization import plot_chart
 
 def main():
     print("NETWORK MOTIF DETECTION")
@@ -36,6 +37,8 @@ def main():
         print(i + 1, "    |",
               round(z_A[i], 2), "    |",
               round(z_B[i], 2))
+
+    plot_chart(z_A, z_B)
 
 if __name__ == "__main__":
     main()
