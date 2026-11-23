@@ -36,7 +36,7 @@ def triadClass(a, b, c, edges):
         if canonicalcode==CanonicalCode[i]:
             return i + 1
     return None
-def TriadsCount(nodes, edges):
+def triadsCount(nodes, edges):
     edgeSet = set(edges)
     neighbors = {}
     for node in nodes:
@@ -69,8 +69,8 @@ def TriadsCount(nodes, edges):
                     counts[classNumber - 1] += 1
     return counts
 if __name__ == "__main__":
-    testNodes = {1, 2, 3}
-    testEdges = {
+    testNodes= {1, 2, 3}
+    testEdges= {
         (1, 2),
         (1, 3)
     }
@@ -78,6 +78,6 @@ if __name__ == "__main__":
     print("Triad class:",
           triadClass(1, 2, 3, testEdges))
     print("\nT4 Test:")
-    result = TriadsCount(testNodes, testEdges)
+    result = triadsCount(testNodes, testEdges)
     for i in range(13):
         print("Class", i + 1, ":", result[i])
