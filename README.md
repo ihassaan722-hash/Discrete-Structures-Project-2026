@@ -50,9 +50,9 @@ Preprocessing: self-loops and duplicate edges were removed so that the graph is 
 
 ## Contributions
 - Sarah Shafqat (25i-0055): T1 and T2. Wrote `data.py` (loading and cleaning the data, top-20 ranking, group parameters, department subgraphs, added the dataset files)
-- Hassaan Imran (25i-0165): T7 and T8. Tested the network motif comparison chart, verified the results, uploaded the visualization to GitHub, and updated the README with the comparison findings.
-## T3 Hand Work Example of traid classification
-- Maryam Mir (25i-2607): T5 and T6. Wrote `randomize.py` (degree-preserving double-edge swaps with a degree check, mean, standard deviation and Z-scores for both departments)
+- Hajra Tariq (25i-0074): T3 and T4. Implemented triad classification, counted all 13 connected triad classes, and integrated the functions into main.py.
+- Maryam Mir (25i-2607): T5 and T6. Wrote `randomize.py` (degree-preserving double-edge swaps with a degree check, mean, standard deviation and Z-scores for both departments) 
+- Hassaan Imran (25i-0165): T7 and T8. Tested the network motif comparison chart, verified the results, uploaded the visualization and updated the document with the comparison findings.
 
 Consider a directed graph containing three vertices:
 **V = {a, b, c}**
