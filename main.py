@@ -1,3 +1,14 @@
+
+# R = 2901
+# Pair number = 51
+# Department A = 7
+# Department B = 22
+# Random networks = 38
+# Swap attempts = 8 * edges
+# Dept A attempts = 5432
+# Dept B attempts = 944
+# Random seed = 2901
+  
 from data import R, DEPT_A, DEPT_B
 from data import nodes_A, edges_A
 from data import nodes_B, edges_B
