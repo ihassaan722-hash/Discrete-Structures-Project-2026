@@ -54,6 +54,8 @@ Preprocessing: self-loops and duplicate edges were removed so that the graph is 
 - Maryam Mir (25i-2607): T5 and T6. Wrote `randomize.py` (degree-preserving double-edge swaps with a degree check, mean, standard deviation and Z-scores for both departments) 
 - Hassaan Imran (25i-0165): T7 and T8. Tested the network motif comparison chart, verified the results, uploaded the visualization and updated the document with the comparison findings.
 
+## T3 Hand Work Example of Triad Classification
+
 Consider a directed graph containing three vertices:
 **V = {a, b, c}**
 Suppose the directed edges are:
