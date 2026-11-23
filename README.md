@@ -66,7 +66,7 @@ This means vertex `a` sends an email to both `b` and `c`. There are no other dir
 According to the required encoding, the six possible directed edges are assigned bits 0–5.
 
 | Bit | Directed edge | Present? | Bit value |
-|     |               |          |           |
+|---|---|---|---|
 | 0   |   a → b       |   Yes    | 1         |
 | 1   | a → c         | Yes      | 1         |
 | 2   | b → a         | No       | 0         |
@@ -81,7 +81,7 @@ The decimal code is:
 The canonical code is the minimum decimal code obtained from all six possible orderings of the three vertices.
 
 | Vertex ordering | Decimal code |
-|           |     |
+|---|---|
 | (a, b, c) | 3   |
 | (a, c, b) | 3   |
 | (b, a, c) | 12  |
