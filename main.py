@@ -1,4 +1,3 @@
-
 # R = 2901
 # Pair number = 51
 # Department A = 7
