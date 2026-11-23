@@ -157,6 +157,7 @@ For each class, Z = (real count - mean) / standard deviation over the 38 random 
 ## T7 Z-score Comparison Chart
 
 Install Matplotlib with `pip install matplotlib` and run `python main.py`. The program creates `motif_comparison.png`, comparing the 13 classes for Departments 7 and 22. The chart includes dashed lines at +2 and -2, and its title contains R = 2901.
+![Network Motif Comparison](motif_comparison.png)
 
 ## T8 Communication Comparison
 
